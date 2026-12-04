@@ -198,11 +198,21 @@ El proyecto cuenta con herramientas estandarizadas de calidad de código:
 
 ## Ejecución de Servidores de Desarrollo
 
-Puedes iniciar los 4 procesos en terminales separadas:
+### Opción 1: Levantar todos los servicios con Docker (Recomendado)
+
+Desde la raíz del proyecto, con un único comando se levantan PostgreSQL (`5433`), Django (`8002`), FastAPI (`8003`) y Next.js (`3001`) con recarga automática (puertos alternos para convivir en simultáneo con `DatasoftInventory`):
+
+```bash
+docker compose up
+```
+
+> Si cambias dependencias (`requirements.in` o `package.json`), reconstruye las imágenes con `docker compose up --build`. Para detener todo: `docker compose down`.
+
+### Opción 2: Iniciar los 4 procesos en terminales separadas
 
 1. **Base de Datos:** (Puerto 5433)
 ```bash
-docker compose up -d
+docker compose up -d db
 ```
 
 2. **Django:** (Puerto 8000)
